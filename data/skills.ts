@@ -139,5 +139,21 @@ export const skills = {
         "As treasurer, I coordinate event budgets and document funding decisions with the board.",
     },
   ],
+  automation: {
+    headline: "AI & Everyday Automation",
+    tools: ["Claude Code", "Codex", "Muse"],
+    examples: [
+      {
+        title: "Inbox triage",
+        description:
+          "I built an AI app for Gmail and Outlook. It flags and summarizes emails that are important and relevant to me.",
+      },
+      {
+        title: "Stock market tracking",
+        description:
+          "My Muse agent tracks live stock prices so I can practice investing without risking real money.",
+      },
+    ],
+  },
   languages: ["English", "Gujarati", "Hindi", "Spanish"],
 };

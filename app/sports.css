@@ -621,6 +621,60 @@
   font-size: 18px;
   color: white;
 }
+.automation {
+  margin-top: clamp(32px, 4vw, 64px);
+}
+.automationHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 18px;
+}
+.automationHeader h3 {
+  font-size: clamp(22px, 2vw, 28px);
+}
+.automationHeader .tags {
+  margin-top: 0;
+}
+.automationHeader .tags li {
+  color: #b8d1ff;
+  background: #5b8cff12;
+  border-color: #5b8cff47;
+}
+.automationExamples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 5%;
+  margin-top: 24px;
+}
+.automationExamples h4 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+.automationExamples h4::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 13px;
+  margin-right: 15px;
+  transform: skew(-23deg);
+  background: var(--blue);
+  box-shadow: 6px 0 var(--signal);
+}
+.automationExamples p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+@media (max-width: 760px) {
+  .automationExamples {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
 /* Personal sports panels */
 .fanGrid {
   display: grid;

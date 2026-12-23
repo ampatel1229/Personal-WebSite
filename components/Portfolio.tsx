@@ -213,6 +213,7 @@ function Experience({ data }: { data: Content }) {
   );
 }
 function Skills({ data }: { data: Content["skills"] }) {
+  const { automation } = data;
   const items = ["Technical Skills", "Nontechnical Skills"];
   const [tab, choose] = useState(items[0]),
     [index, setIndex] = useState(0);
@@ -266,6 +267,20 @@ function Skills({ data }: { data: Content["skills"] }) {
             </div>
           </div>
         </div>
+        <section className="automation" aria-labelledby="automation-heading">
+          <div className="automationHeader">
+            <h3 id="automation-heading">{automation.headline}</h3>
+            <Tags items={automation.tools} />
+          </div>
+          <ul className="automationExamples">
+            {automation.examples.map(({ title, description }, i) => (
+              <li key={i}>
+                <h4>{title}</h4>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </section>
   );

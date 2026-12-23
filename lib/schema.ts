@@ -84,6 +84,13 @@ export const schema = z.object({
   skills: z.object({
     technical: z.array(group).min(1),
     nontechnical: z.array(group.extend({ example: line })).min(1),
+    automation: z
+      .object({
+        headline: line,
+        tools: list,
+        examples: z.array(z.object({ title: line, description: line })).min(1),
+      })
+      .default(skills.automation),
     languages: list,
   }),
   projects: z
