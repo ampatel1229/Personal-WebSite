@@ -1,0 +1,1266 @@
+/* Two restrained palettes share the same navigation and action colors. */
+.portfolio {
+  --signal: #ff6f65;
+  --tint: #ff675e;
+  --detail: #ff6f6520;
+  --arc: #784853;
+}
+.portfolio[data-mode="nfl"] {
+  --signal: #54d6d0;
+  --tint: #60acff;
+  --detail: #5296ff24;
+  --arc: #305882;
+}
+.navbar .wrap {
+  width: min(92%, 1550px);
+  gap: 16px;
+}
+.navbar nav {
+  gap: clamp(14px, 1.65vw, 34px);
+}
+.navbar nav a {
+  font-size: clamp(12px, 1vw, 15px);
+}
+.navbar .btn {
+  min-height: 40px;
+}
+.mark,
+.stripes,
+.frameDetail,
+.modes,
+.modes button,
+.heroTrace {
+  display: flex;
+  align-items: center;
+}
+.stripes,
+.frameDetail {
+  transform: skew(-24deg);
+  gap: 3px;
+}
+.stripes {
+  margin-right: 13px;
+}
+.stripes b,
+.frameDetail b {
+  width: 5px;
+  height: 20px;
+  background: var(--blue);
+}
+.stripes b:nth-child(2),
+.frameDetail b:nth-child(2) {
+  background: white;
+}
+.stripes b:last-child,
+.frameDetail b:last-child {
+  background: var(--signal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stripes b {
+    animation: ignite 0.55s ease-out backwards;
+  }
+  .stripes b:nth-child(2) {
+    animation-delay: 120ms;
+  }
+  .stripes b:last-child {
+    animation-delay: 240ms;
+  }
+}
+@keyframes ignite {
+  from {
+    transform: scaleY(0.45);
+    opacity: 0.3;
+  }
+}
+.modes {
+  border: 1px solid #ffffff26;
+  border-radius: 9px;
+  background: #10141c;
+  padding: 3px;
+  gap: 2px;
+}
+.modes button {
+  position: relative;
+  isolation: isolate;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  height: 32px;
+  color: #aebacd;
+  font: 600 13px var(--mono);
+}
+.modes button span {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 6px;
+  background: var(--detail);
+  border: 1px solid color-mix(in srgb, var(--tint) 38%, transparent);
+}
+.modes button:hover,
+.modes button[aria-pressed="true"] {
+  color: #fff;
+}
+.modes button[aria-pressed="true"] svg {
+  color: var(--tint);
+}
+.sectorLine {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  pointer-events: none;
+}
+.sectorLine .progress {
+  bottom: 0;
+  background: linear-gradient(90deg, #4683f5 10%, #7bb9ff 65%, var(--signal));
+}
+.sectorLine span {
+  position: absolute;
+  left: 33.33%;
+  top: -1px;
+  width: 2px;
+  height: 4px;
+  background: #7384a0;
+  box-shadow: 0 0 0 2px #0b0e15;
+}
+.sectorLine span + span {
+  left: 66.67%;
+}
+[data-mode="nfl"] .sectorLine {
+  background: repeating-linear-gradient(
+    90deg,
+    #879cbd88 0 1px,
+    transparent 1px 2%
+  );
+}
+[data-mode="nfl"] .sectorLine span {
+  display: none;
+}
+.portfolio .blockSection {
+  padding-block: clamp(58px, 5.8vw, 94px);
+}
+.portfolio .mask {
+  margin-bottom: 30px;
+}
+.portfolio h2:not(#study) {
+  font-size: clamp(40px, 4.75vw, 80px);
+}
+.portfolio .mask h2 i {
+  color: var(--signal);
+}
+.portfolio .switch {
+  margin-bottom: 28px;
+}
+.portfolio .switch button[aria-pressed="true"]:after {
+  background: var(--signal);
+}
+.portfolio .stats {
+  margin-top: 40px;
+}
+.stats strong i,
+.timeline .checkpoint {
+  color: var(--signal);
+}
+.heroTrace {
+  position: absolute;
+  bottom: 24px;
+  right: 0;
+  width: 60%;
+  gap: 18px;
+  font: 500 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #c8d7f4;
+}
+.heroTrace svg {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  opacity: 0.86;
+}
+.heroTrace span:last-child {
+  text-align: right;
+}
+.heroTrace b {
+  display: block;
+  font-weight: 400;
+  color: #96a4b9;
+  font-size: 10px;
+}
+.heroTrace:hover {
+  color: var(--signal);
+}
+.racer {
+  stroke-dasharray: 10 90;
+  animation: race 10s linear infinite;
+}
+@keyframes race {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.heroTrace .racer {
+  animation-duration: 7s;
+}
+.headshot {
+  width: min(75%, 480px, 50svh);
+  margin-right: 8%;
+}
+.headshot img {
+  border-radius: 19px;
+  box-shadow: 0 22px 65px #030710a8;
+}
+.headshot:before {
+  inset: 11px -11px -11px 11px;
+  border-radius: 19px;
+  border-color: #7d9ac66b;
+}
+.headshot:after {
+  display: none;
+}
+.frameDetail {
+  position: absolute;
+  bottom: -10px;
+  left: 8%;
+  gap: 6px;
+}
+.frameDetail b {
+  height: 26px;
+  width: 9px;
+}
+.sportArt {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  animation: fade 0.6s both;
+}
+.sportArt svg {
+  width: 156%;
+  height: auto;
+  max-width: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  color: #829ee8;
+}
+.sportArt .trackArt {
+  overflow: visible;
+  width: 132%;
+  filter: drop-shadow(0 0 10px #508cff52);
+}
+.sportArt .routesArt {
+  width: 148%;
+  opacity: 0.78;
+}
+.routesArt path:first-child {
+  animation: routes 7s linear infinite;
+}
+@keyframes routes {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+[data-mode="nfl"] #home {
+  background:
+    radial-gradient(ellipse 42% 55% at 78% 51%, #0c3055a6, transparent), #080a0f;
+}
+[data-mode="nfl"] #home:before {
+  background:
+    repeating-linear-gradient(0deg, #80c1fa18 0 1px, transparent 1px 76px),
+    repeating-linear-gradient(90deg, #80c1fa0d 0 1px, transparent 1px 38px);
+}
+.bio {
+  margin-top: 25px;
+  max-width: 430px;
+}
+.bio div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--border);
+  padding-block: 10px;
+  font-size: 14px;
+}
+.bio dt {
+  font: 500 11px var(--mono);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.bio dd {
+  text-align: right;
+}
+.aboutGrid {
+  align-items: center;
+}
+.aboutGrid h3 {
+  font-size: clamp(29px, 3.1vw, 50px);
+  max-width: 20ch;
+}
+.aboutGrid p {
+  font-size: clamp(15px, 1.15vw, 18px);
+}
+/* The featured projects use sampled observations, not the illustrative cards. */
+.portfolio .projectGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.portfolio .project.featured {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  grid-column: 1/-1;
+}
+.portfolio .project:hover {
+  rotate: none;
+}
+.portfolio .project:not(.featured) .projectInfo {
+  padding: 24px;
+}
+.project:not(.featured) h3 {
+  font-size: clamp(22px, 2vw, 32px);
+}
+.portfolio .project:not(.featured) .projectActions {
+  gap: 0 15px;
+}
+.project .projectInfo h3 {
+  text-wrap: pretty;
+}
+.portfolio .dashboard {
+  padding: 5%;
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  color: #f5f7fa;
+  min-width: 0;
+}
+.portfolio .dashboard.racing {
+  background:
+    radial-gradient(ellipse at 92% 0%, #70323a, transparent 86%), #141c2d;
+}
+.portfolio .dashboard.football {
+  background: linear-gradient(145deg, #113955, #11253e 50%, #124847);
+}
+.chartPanel {
+  background: #0a101bec;
+  border: 1px solid #b1cdef38;
+  border-radius: 13px;
+  box-shadow: 0 14px 46px #02051148;
+  padding: clamp(16px, 1.65vw, 28px);
+  width: 100%;
+  min-width: 0;
+}
+.chartTop,
+.chartFoot,
+.fanControls,
+.replay,
+.fanHeader,
+.footballFacts,
+.strategy,
+.fanCard h4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chartTop {
+  border-bottom: 1px solid #ffffff20;
+  padding-bottom: 10px;
+}
+.chartTop strong {
+  font: 600 clamp(17px, 1.4vw, 24px) var(--display);
+  letter-spacing: -0.03em;
+}
+.portfolio :is(.chartPanel, .fanCard) .switch {
+  border: 0;
+  gap: 12px;
+  margin: 0;
+}
+.portfolio :is(.chartPanel, .fanCard) .switch button {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 5px 0;
+}
+.chartValues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 18px 0 14px;
+}
+.chartValues span,
+.chartFoot,
+.sourceNote,
+.mapBox small,
+.fanCard h4 small,
+.footballFacts > span {
+  font: 450 12px/1.45 var(--mono);
+  color: #a8b7ce;
+}
+.chartValues span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.chartValues i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.chartValues strong {
+  font: 570 clamp(23px, 1.95vw, 32px) var(--display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.chartValues small {
+  font: 500 12px var(--mono);
+  color: #cbd3e0;
+}
+.traceBox {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+.traceLabels,
+.xLabels {
+  display: flex;
+  justify-content: space-between;
+  font: 450 11px var(--mono);
+  color: #9eaec4;
+}
+.traceLabels {
+  flex-direction: column;
+  text-align: right;
+  height: calc(clamp(92px, 8vw, 140px) + 10px);
+  margin-top: -5px;
+}
+.traceGraph {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+.portfolio .dashboard .traceGraph svg {
+  box-shadow: none;
+  transform: none;
+  transition: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  height: clamp(92px, 8vw, 140px);
+  overflow: visible;
+}
+.traceGraph input {
+  position: absolute;
+  inset: 0 0 21px;
+  width: 100%;
+  height: calc(100% - 21px);
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.traceGraph:focus-within svg {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+.xLabels {
+  padding-top: 10px;
+}
+.chartFoot {
+  border-top: 1px solid var(--border);
+  margin-top: 17px;
+  padding-top: 12px;
+  font-size: 11px;
+}
+.chartFoot a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.barCompare {
+  display: grid;
+  gap: 22px;
+  padding: 22px 0;
+  color: #c7d6ec;
+  font-size: 14px;
+}
+.barCompare b {
+  float: right;
+  color: white;
+  font-family: var(--mono);
+}
+.barCompare > div > div:last-child {
+  height: 14px;
+  margin-top: 8px;
+  background: #ffffff0f;
+  border-radius: 4px;
+}
+.barCompare span {
+  border-radius: 4px;
+  display: block;
+  height: 100%;
+  animation: grow 0.7s both;
+  transform-origin: left;
+}
+.evidence img {
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  margin-top: 20px;
+}
+.evidence figcaption {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+/* Career checkpoints and academic record */
+.timeline .thread {
+  background: linear-gradient(var(--blue), var(--signal));
+}
+.timeline article {
+  padding-left: 54px;
+  padding-bottom: 40px;
+}
+.timeline article:before {
+  display: none;
+}
+.checkpoint {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 0;
+  left: -17px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #111829;
+  border: 1px solid var(--arc);
+  box-shadow: 0 0 0 5px #0b101a;
+  font: 600 12px var(--mono);
+}
+.timeline article:nth-child(even) .checkpoint {
+  border-radius: 8px;
+}
+.school {
+  position: relative;
+  overflow: hidden;
+  padding: 4%;
+}
+.school:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background: linear-gradient(#c9ae77, #e5d4ac, #907745);
+}
+.school .campus > svg {
+  margin-top: 0;
+}
+.school .campus h3 {
+  margin-top: 13px;
+}
+.portfolio .skills {
+  display: grid;
+  grid-template-columns: minmax(310px, 2fr) 3fr;
+  gap: 5%;
+  align-items: start;
+}
+.skillChoices {
+  display: grid;
+}
+.skillChoices button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 14px 12px;
+  border-top: 1px solid var(--border);
+  color: #c5cede;
+  font-size: 15px;
+}
+.skillChoices button span {
+  font: 500 12px var(--mono);
+  color: #8f9eb7;
+}
+.skillChoices svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.skillChoices button:hover,
+.skillChoices button[aria-pressed="true"] {
+  background: #79a0ff0e;
+  color: white;
+}
+.skillChoices button[aria-pressed="true"] {
+  box-shadow: inset 2px 0 var(--signal);
+}
+.skillChoices button[aria-pressed="true"] span {
+  color: var(--signal);
+}
+.skillDisplay {
+  padding: clamp(22px, 3vw, 50px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(110deg, #111b2f, #0d121b);
+}
+.skillDisplay .tags {
+  margin: 24px 0;
+}
+.languages {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.languages h4 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  color: white;
+}
+/* Personal sports panels */
+.fanGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.fanCard {
+  padding: clamp(22px, 2.45vw, 42px);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #1e1a24, #0f141e 37%);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.fanCard.footballLab {
+  background: linear-gradient(160deg, #142742, #0f141e 37%);
+}
+.fanHeader {
+  justify-content: start;
+  font: 600 13px var(--mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #ff978e;
+}
+.footballLab .fanHeader {
+  color: #95b6ff;
+}
+.fanCard h3 {
+  margin-block: 18px 12px;
+  font-size: clamp(24px, 2.1vw, 36px);
+}
+.fanCard p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.fanCard > p:first-of-type {
+  min-height: 5em;
+}
+.fanControls {
+  margin-top: 20px;
+}
+.mapBox {
+  position: relative;
+  isolation: isolate;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #09111c;
+  background-image:
+    linear-gradient(#9cb6ff12 1px, transparent 1px),
+    linear-gradient(90deg, #9cb6ff12 1px, transparent 1px);
+  background-size: 23px 23px;
+  border: 1px solid var(--border);
+}
+.mapBox svg {
+  width: 100%;
+  max-height: 260px;
+}
+.mapBox span {
+  position: absolute;
+  font: 580 15px/1.35 var(--display);
+}
+.mapBox small {
+  display: block;
+  font-size: 11px;
+}
+.mapDriver {
+  top: 14px;
+  left: 14px;
+}
+.mapSpeed {
+  bottom: 14px;
+  right: 14px;
+  text-align: right;
+}
+.replay {
+  margin: 12px 0 20px;
+  gap: 14px;
+}
+.replay button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
+  border: 1px solid #ff79798f;
+  color: #ff8b82;
+}
+.replay button:hover {
+  background: #ff675e24;
+}
+.replay svg {
+  width: 16px;
+}
+.replay input {
+  flex: 1;
+  min-width: 60px;
+  accent-color: #ff776b;
+  cursor: pointer;
+  height: 38px;
+}
+.replay output {
+  font: 500 13px var(--mono);
+  min-width: 8ch;
+}
+.fanCard h4 {
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+.strategy {
+  font: 500 11px var(--mono);
+  gap: 4px;
+  flex-wrap: nowrap;
+  margin: 5px 0;
+}
+.strategy b {
+  min-width: 36px;
+}
+.strategy span {
+  background: #2b3447;
+  border-radius: 3px;
+  text-align: center;
+  line-height: 25px;
+  color: white;
+  border-bottom: 2px solid #b7c6df;
+  white-space: nowrap;
+}
+.strategy [data-compound="SOFT"] {
+  border-color: #ff7061;
+  background: #6b3334;
+}
+.strategy [data-compound="MEDIUM"] {
+  border-color: #ffe185;
+  background: #694f1d;
+}
+.sourceNote {
+  display: block;
+  font-size: 11px;
+  margin-top: 12px;
+}
+.fieldBox {
+  background: linear-gradient(110deg, #0d3134, #0c2533);
+}
+.redraw {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #cbd9ee;
+  font-size: 13px;
+  min-height: 38px;
+}
+.redraw:hover {
+  color: white;
+}
+.playDraw {
+  stroke-dasharray: 1;
+  animation: drawPlay 1.5s ease-out;
+}
+@keyframes drawPlay {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.fanCard .routeNote {
+  margin: 14px 0 16px;
+  font-size: 14px;
+}
+.routeNote b {
+  color: var(--aqua);
+  font-weight: 500;
+}
+.footballFacts {
+  padding-top: 14px;
+  gap: 8px;
+}
+.footballFacts strong {
+  font: 600 17px var(--display);
+}
+.footballFacts .sourceNote {
+  margin-top: 3px;
+}
+.quarters {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+}
+.quarters span {
+  flex: 1;
+  padding: 6px;
+  background: #19243a;
+  text-align: center;
+  font: 500 11px var(--mono);
+  color: #c1cfe6;
+  border-radius: 5px;
+}
+.quarters b {
+  display: block;
+  font: 560 15px var(--display);
+  color: #9dbfff;
+}
+.routeIcon {
+  width: 30px;
+  flex: none;
+  color: #75a5ff;
+}
+.interest [aria-expanded="true"] .routeIcon {
+  transform: none;
+  color: var(--aqua);
+  animation: fade 0.5s;
+}
+.interest p {
+  margin-left: 50px;
+}
+#contact {
+  overflow: hidden;
+}
+#contact:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 45%;
+  height: 100%;
+  background: conic-gradient(
+      #a5c4ff20 25%,
+      transparent 0 50%,
+      #a5c4ff20 0 75%,
+      transparent 0
+    )
+    0 0/64px 64px;
+  mask-image: radial-gradient(at 95% 8%, black, transparent 67%);
+  z-index: -1;
+  transform: skew(-16deg);
+  pointer-events: none;
+}
+[data-mode="nfl"] #contact:after {
+  background:
+    repeating-linear-gradient(90deg, #9ac5ff35 0 3px, transparent 3px 68px),
+    repeating-linear-gradient(90deg, #b5cdff47 0 2px, transparent 2px 13.6px) 0
+      126px/100% 16px no-repeat;
+}
+@supports (animation-timeline: view()) {
+  #contact:after {
+    animation: finish linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+  @keyframes finish {
+    from {
+      translate: 80px 0;
+      opacity: 0.3;
+    }
+    to {
+      translate: 0;
+      opacity: 1;
+    }
+  }
+}
+.portfolio #contact h2:not(#study) {
+  font-size: clamp(43px, 7.25vw, 125px);
+}
+@media (max-width: 1250px) {
+  .navbar .wrap {
+    gap: 12px;
+    width: 94%;
+  }
+  .navbar nav {
+    gap: 1.3vw;
+  }
+  .modes button {
+    padding: 0 9px;
+  }
+  .navbar .btn {
+    padding-inline: 12px;
+  }
+  .portfolio .projectGrid {
+    gap: 16px;
+  }
+  .project .projectInfo .mono {
+    font-size: 10px;
+  }
+  .portfolio .project:not(.featured) .projectInfo {
+    padding: 18px;
+  }
+}
+@media (min-width: 961px) and (max-width: 1100px) {
+  .navbar .stripes {
+    display: none;
+  }
+  .navbar nav {
+    gap: 1.1vw;
+  }
+  .navbar .modes button {
+    padding: 0 7px;
+  }
+  .navbar .wrap {
+    width: 96%;
+  }
+  .navbar .btn {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .navbar .mark {
+    font-size: 17px;
+  }
+}
+@media (min-width: 761px) {
+  .hero {
+    padding-top: calc(var(--nav) + 42px);
+    padding-bottom: 104px;
+  }
+  .intro p {
+    max-width: min(95%, 33em);
+  }
+  .social {
+    margin-top: 23px;
+  }
+}
+@media (max-width: 960px) {
+  .modes {
+    margin-left: auto;
+  }
+  .navbar .btn {
+    margin-left: 0;
+  }
+  .navbar .wrap {
+    width: 91%;
+  }
+  .navbar nav {
+    gap: 0;
+  }
+  .navbar nav a {
+    font-size: 17px;
+  }
+  .menu {
+    margin-left: 3px;
+  }
+  .portfolio .project.featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .portfolio .projectGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portfolio .project.featured:nth-child(2) .preview {
+    order: 2;
+  }
+  .fanGrid {
+    grid-template-columns: 1fr;
+  }
+  .fanCard > p:first-of-type {
+    min-height: 0;
+  }
+  .fanCard {
+    padding: 26px;
+  }
+  .portfolio .skills {
+    gap: 3%;
+  }
+  .headshot {
+    margin-right: 6%;
+    width: 82%;
+  }
+  .heroTrace {
+    width: 63%;
+  }
+  .chartTop strong {
+    width: 100%;
+  }
+  .chartPanel {
+    padding: 16px;
+  }
+  .aboutGrid {
+    gap: 22px;
+  }
+  .bio {
+    max-width: none;
+  }
+  .projectInfo .mono {
+    min-height: 0;
+  }
+}
+@media (max-width: 760px) {
+  .headshot {
+    margin-right: 0;
+    width: clamp(140px, 21svh, 180px);
+  }
+  .headshot:before,
+  .headshot img {
+    border-radius: 50%;
+  }
+  .headshot:before {
+    inset: -6px;
+  }
+  .headshot .trackArt {
+    width: 154%;
+    transform: rotate(34deg) scaleY(0.78);
+  }
+  .headshot .routesArt {
+    width: 164%;
+    transform: scaleY(0.83);
+  }
+  .frameDetail {
+    display: none;
+  }
+  .navbar .wrap {
+    gap: 9px;
+  }
+  .hero {
+    gap: 28px;
+    padding-top: calc(var(--nav) + 44px);
+    padding-bottom: 24px;
+  }
+  .heroTrace {
+    position: relative;
+    bottom: auto;
+    width: 100%;
+    gap: 10px;
+    font-size: 10px;
+  }
+  .heroTrace span b {
+    font-size: 9px;
+  }
+  .heroTrace svg {
+    height: 26px;
+  }
+  .portfolio .projectGrid,
+  .portfolio .project.featured {
+    grid-template-columns: 1fr;
+  }
+  .portfolio .project.featured:nth-child(2) .preview {
+    order: 0;
+  }
+  .portfolio .project .projectInfo {
+    padding: 22px;
+  }
+  .project:not(.featured) .preview {
+    padding: 5% 12%;
+  }
+  .portfolio .skills {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .skillChoices button {
+    padding: 11px 8px;
+    font-size: 14px;
+  }
+  .skillChoices {
+    display: none;
+  }
+  .portfolio .groupPicker {
+    display: block;
+  }
+  .skills .tags li {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .timeline article {
+    padding-left: 32px;
+    padding-bottom: 28px;
+  }
+  .checkpoint {
+    width: 26px;
+    height: 26px;
+    left: -13px;
+    font-size: 10px;
+  }
+  .fanCard {
+    padding: 20px;
+  }
+  .portfolio .stats {
+    gap: 18px;
+    margin-top: 28px;
+  }
+  .portfolio .mask {
+    margin-bottom: 22px;
+  }
+  .portfolio .switch {
+    margin-bottom: 20px;
+  }
+  .portfolio #contact h2:not(#study) {
+    font-size: clamp(42px, 11vw, 72px);
+  }
+  .portfolio .dashboard {
+    padding: 12px;
+  }
+  .chartTop strong {
+    width: auto;
+  }
+  .portfolio :is(.chartPanel, .fanCard) .switch button {
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .study .dashboard {
+    padding: 4px;
+  }
+  .chartFoot {
+    font-size: 10px;
+  }
+}
+@media (max-width: 580px) {
+  .navbar .btn {
+    display: none;
+  }
+  .navbar .mark {
+    font-size: 19px;
+  }
+  .modes button {
+    padding: 0 10px;
+  }
+  .heroTrace span:last-child {
+    max-width: 94px;
+  }
+  .intro p {
+    line-height: 1.6;
+    margin-block: 14px 19px;
+  }
+  .fanCard h3 {
+    font-size: 23px;
+  }
+  .portfolio .aboutGrid h3 {
+    font-size: 28px;
+  }
+  .mapBox:not(.fieldBox) svg {
+    margin-block: 24px;
+  }
+  .mapBox span {
+    font-size: 13px;
+  }
+  .mapDriver {
+    top: 6px;
+    left: 9px;
+  }
+  .mapSpeed {
+    bottom: 6px;
+    right: 9px;
+  }
+  .mapBox small {
+    display: inline;
+    margin-left: 6px;
+    font-size: 10px;
+  }
+  .fanControls {
+    gap: 4px;
+  }
+  .portfolio .fanControls .switch {
+    gap: 8px;
+  }
+  .fanCard p {
+    font-size: 14px;
+  }
+  .bio div {
+    font-size: 13px;
+  }
+  .footballFacts strong {
+    font-size: 15px;
+  }
+  .chartValues {
+    padding: 12px 0;
+  }
+  .portfolio .project .projectInfo {
+    padding: 18px;
+  }
+}
+@media (max-width: 380px) {
+  .navbar .mark {
+    font-size: 17px;
+  }
+  .modes button {
+    padding: 0 7px;
+  }
+  .stripes {
+    margin-right: 9px;
+  }
+  .navbar .wrap {
+    gap: 4px;
+  }
+  .chartPanel {
+    padding: 12px;
+  }
+  .fanCard {
+    padding: 15px;
+  }
+  .portfolio .chartPanel .switch button {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .racer {
+    stroke-dasharray: none;
+    opacity: 0.45;
+  }
+}
+
+.groupPicker,
+.navbar nav .menuResume {
+  display: none;
+}
+.groupPicker {
+  max-width: 100%;
+  width: 100%;
+  min-height: 46px;
+  min-width: 0;
+  padding: 8px 10px;
+  color: white;
+  font-size: 16px;
+  background: #141b28;
+  border: 1px solid #83acfc66;
+  border-radius: 7px;
+}
+@media (max-width: 580px) {
+  .navbar nav .menuResume {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #95bbff;
+  }
+}
+@media (min-width: 761px) {
+  .sportArt .trackArt {
+    transform: translateY(4%) scaleY(0.95);
+  }
+}
+.portfolio .chartFoot {
+  gap: 4px;
+}
+.chartFoot .scrub {
+  font-size: 10px;
+  opacity: 0.85;
+  color: #bed3f3;
+}
+@media (max-width: 1120px) {
+  .chartFoot .scrub {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .headshot .trackArt {
+    width: 150%;
+    transform: rotate(34deg) scaleY(0.77);
+  }
+}

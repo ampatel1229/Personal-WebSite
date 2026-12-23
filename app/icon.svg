@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>@media(prefers-reduced-motion:no-preference){path:last-child{animation:light 1.1s ease-out 2 alternate}@keyframes light{from{opacity:.35}to{opacity:1}}}</style>
+<rect width="64" height="64" rx="14" fill="#080a0f"/>
+<path fill="#649aff" d="M6 48 22 16h11L17 48Z"/>
+<path fill="#f5f7fa" d="M20 48 36 16h11L31 48Z"/>
+<path fill="#ff6159" d="M34 48 50 16h9L43 48Z"/>
+</svg>

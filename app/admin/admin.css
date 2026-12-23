@@ -1,0 +1,169 @@
+.admin {
+  font-size: 15px;
+  background: radial-gradient(ellipse at top left, #10213e, transparent 55%);
+}
+.login,
+.editor details,
+.fieldgroup {
+  border: 1px solid var(--border);
+  background: #10141c;
+  border-radius: 16px;
+  padding: clamp(14px, 3vw, 36px);
+}
+.login {
+  width: min(100%, 430px);
+}
+.admin label {
+  display: block;
+  flex: 1;
+  color: #bdc8dc;
+  font-size: 14px;
+  min-width: 0;
+}
+.admin :is(input, textarea, select) {
+  display: block;
+  background: #080c14;
+  border: 1px solid #37445b;
+  color: white;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-top: 5px;
+  font-size: 16px;
+}
+.admin button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.admin button:not(:disabled):hover,
+.editor aside [aria-pressed="true"] {
+  color: #83adff;
+}
+.editor {
+  padding: 35px max(4vw, (100% - 1100px)/2) 170px;
+  min-height: 100vh;
+}
+.editbody {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  margin-top: 50px;
+  gap: 35px;
+}
+.editor aside {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: sticky;
+  top: 20px;
+  align-self: start;
+}
+.editor aside button {
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+.editor aside [aria-pressed="true"] {
+  background: #1c2a46;
+}
+.editor details {
+  padding: 14px;
+  margin: 10px 0;
+  background: #0a0e16;
+}
+.editor summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.editor h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+.fieldgroup {
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+.tools {
+  justify-content: end;
+  margin: 15px 0 0;
+}
+.tools button {
+  padding: 8px;
+}
+.tools svg {
+  width: 16px;
+  height: 16px;
+}
+.savebar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #121926fa;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  padding: 16px 5vw;
+}
+.savebar span {
+  margin-right: auto;
+  color: #aacaff;
+}
+@media (max-width: 740px) {
+  .editbody {
+    display: block;
+    margin-top: 20px;
+  }
+  .editor aside {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+  }
+  .savebar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .savebar span {
+    width: 100%;
+  }
+  .fieldgroup {
+    padding: 7px;
+  }
+  .editor details {
+    padding: 7px;
+  }
+  .tools button {
+    padding: 5px;
+  }
+}
+.editor h2 {
+  font-size: 36px;
+}
+.editor .savebar .primary:not(:disabled):hover,
+.login .primary:hover {
+  color: white;
+}
+.editor aside .restore {
+  font-size: 15px;
+  color: var(--text);
+  padding: 10px 14px;
+  cursor: pointer;
+}
+.restore:focus-within {
+  outline: 2px solid var(--blue);
+}
+.restore input {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.editor aside .restore input {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}

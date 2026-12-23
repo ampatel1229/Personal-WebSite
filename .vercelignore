@@ -1,0 +1,5 @@
+.env*
+.portfolio
+node_modules
+.next
+*.tsbuildinfo
