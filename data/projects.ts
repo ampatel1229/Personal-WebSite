@@ -96,7 +96,7 @@ export const projects = [
       "Multiple Linear Regression",
       "Statistical Visualization",
     ],
-    source: "",
+    source: repo + "NFL-Combine-ANOVA",
     overview:
       "I analyzed 531 athletes from the 2021 and 2022 NFL Combines. Sprint times differed significantly in 32 of 45 position comparisons.",
     problem:
@@ -120,7 +120,7 @@ export const projects = [
       "Gemini",
       "Anthropic",
     ],
-    source: "",
+    source: repo + "AI-Soccer-Analyst",
     overview:
       "Soccer scouting reports that link role-specific observations to moments in match video.",
     problem:
