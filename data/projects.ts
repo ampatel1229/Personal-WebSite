@@ -74,7 +74,7 @@ export const projects = [
     visual: "er",
     categories: ["Machine Learning", "Healthcare Analytics", "Data Science"],
     technologies: ["Python", "Scikit-learn", "Pandas", "Streamlit"],
-    source: "",
+    source: repo + "ER-WaitTime-Model",
     overview:
       "I compared linear regression and random forest models in a Streamlit app that estimates wait times from staffing, capacity, urgency and arrival time.",
     problem:
