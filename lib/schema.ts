@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { visuals } from "./projectConfig";
 import { profile, about, education, opportunities } from "@/data/profile";
 import { professional, leadership } from "@/data/experience";
 import { projects, moreProjects } from "@/data/projects";
@@ -18,15 +19,6 @@ const position = z.object({
   technologies: list,
 });
 const group = z.object({ group: line, items: list });
-export const visuals = [
-  "er",
-  "football",
-  "racing",
-  "combine",
-  "soccer",
-  "fraud",
-  "trend",
-] as const;
 export const schema = z.object({
   profile: z.object({
     name: line,
@@ -100,7 +92,7 @@ export const schema = z.object({
         visual: z.enum(visuals),
         categories: list,
         technologies: list,
-        source: z.union([z.literal(""), git]),
+        source: z.union([z.literal(""), z.literal("confidential"), git]),
         overview: line,
         problem: line,
         approach: line,

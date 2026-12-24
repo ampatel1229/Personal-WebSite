@@ -1,3 +1,4 @@
+import { SecurifyPreview, OnboardingPreview } from "./ProjectDemos";
 import { ProjectChart } from "./ProjectCharts";
 import type { Project } from "@/lib/schema";
 const blue = "#75a1ff",
@@ -35,6 +36,8 @@ function Grid() {
   );
 }
 export default function Preview({ type }: { type: Project["visual"] }) {
+  if (type === "securify") return <SecurifyPreview />;
+  if (type === "msp") return <OnboardingPreview />;
   if (type === "racing" || type === "er" || type === "football")
     return <ProjectChart type={type} />;
   return (

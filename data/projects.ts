@@ -36,6 +36,40 @@ export const projects = [
       "Five interactive views bring together seven or more metrics, game progression charts and automated insights.",
   },
   {
+    name: "Securify",
+    visual: "securify",
+    categories: ["Cybersecurity", "Artificial Intelligence"],
+    technologies: ["Python", "spaCy", "FastAPI", "React", "TypeScript"],
+    source: repo + "securify",
+    overview:
+      "Tanish Misra and I built Securify to redact personal information before answering questions about a document. We reached the semifinals at the AlgoFest 2026 hackathon.",
+    problem:
+      "A shipping request might include a name, phone number and email address. Someone asking what needs to be shipped doesn’t need any of those details.",
+    approach:
+      "We split the task into two steps. First, we detect and replace personal details with labeled placeholders. Then we use the redacted passages to answer questions.",
+    implementation:
+      "Our Python pipeline combines spaCy named entity recognition with pattern matching for structured data such as phone numbers. A FastAPI backend connects the pipeline to a React interface where users can review redactions and flag missed details.",
+    results:
+      "At AlgoFest, we demonstrated how users could review redactions and ask questions about PDFs, Word documents (.docx) and plain text files.",
+  },
+  {
+    name: "MSP Onboarding & Ticket Tracking System",
+    visual: "msp",
+    categories: ["IT Operations", "Cybersecurity"],
+    technologies: ["JavaScript", "Supabase", "Netlify"],
+    source: "confidential",
+    overview:
+      "At NextGear Technologies, I built a web app that helped our support team manage 5+ client and device onboardings. Clients could follow ticket updates in real time through a secure link.",
+    problem:
+      "Our support team needed a consistent way to track each onboarding while keeping each client’s information separate.",
+    approach:
+      "I created onboarding templates and separate workspaces for each client. Administrators, engineers and clients each had a view tailored to their role.",
+    implementation:
+      "I built the interface in JavaScript, used Supabase for real-time updates and deployed the app on Netlify. Secure links gave clients access to their own ticket status.",
+    results:
+      "Support staff and clients could follow the same ticket from intake through completion. The team used the same onboarding templates across clients and devices.",
+  },
+  {
     name: "ER Wait Time Prediction Model",
     visual: "er",
     categories: ["Machine Learning", "Healthcare Analytics", "Data Science"],

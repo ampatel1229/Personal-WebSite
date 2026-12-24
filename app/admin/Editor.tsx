@@ -2,7 +2,20 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpRight, Plus, Trash2 } from "lucide-react";
 import { schema, type Content } from "@/lib/schema";
+import { featuredCount, visuals } from "@/lib/projectConfig";
 import { publish, logout } from "./actions";
+
+const visualLabels: Record<(typeof visuals)[number], string> = {
+  er: "Emergency room",
+  football: "Football",
+  racing: "Formula 1",
+  combine: "NFL Combine",
+  soccer: "Soccer",
+  fraud: "Fraud",
+  trend: "Trend chart",
+  securify: "Securify redaction",
+  msp: "MSP onboarding",
+};
 type Field = string | Field[] | { [key: string]: Field };
 type Section = keyof Content;
 function label(key: string) {
@@ -33,6 +46,28 @@ function Fields({
   change: (v: Field) => void;
 }) {
   if (typeof data === "string") {
+    if (name === "projectSource") {
+      const confidential = data === "confidential";
+      return (
+        <div className="grid gap-3">
+          <label>
+            Source visibility
+            <select
+              value={confidential ? "confidential" : "public"}
+              onChange={(e) =>
+                change(e.target.value === "confidential" ? "confidential" : "")
+              }
+            >
+              <option value="public">Public GitHub link</option>
+              <option value="confidential">Confidential (no link)</option>
+            </select>
+          </label>
+          {!confidential && (
+            <Fields name="source" data={data} change={change} />
+          )}
+        </div>
+      );
+    }
     const props = {
       value: data,
       onChange: (
@@ -46,27 +81,9 @@ function Fields({
         {label(name)}
         {name === "visual" ? (
           <select {...props}>
-            {[
-              "er",
-              "football",
-              "racing",
-              "combine",
-              "soccer",
-              "fraud",
-              "trend",
-            ].map((v, i) => (
+            {visuals.map((v) => (
               <option key={v} value={v}>
-                {
-                  [
-                    "Emergency room",
-                    "Football",
-                    "Formula 1",
-                    "NFL Combine",
-                    "Soccer",
-                    "Fraud",
-                    "Trend chart",
-                  ][i]
-                }
+                {visualLabels[v]}
               </option>
             ))}
           </select>
@@ -86,7 +103,7 @@ function Fields({
         {Object.entries(data).map(([k, v]) => (
           <Fields
             key={k}
-            name={k}
+            name={k === "source" && "visual" in data ? "projectSource" : k}
             data={v}
             change={(x) => change({ ...data, [k]: x })}
           />
@@ -268,10 +285,10 @@ export default function Editor({ initial }: { initial: Content }) {
           <h2 className="text-4xl mb-6">{label(tab)}</h2>
           {tab === "projects" && (
             <p className="mb-6">
-              Use a verified GitHub URL for Source or leave it empty to link to
-              your GitHub profile. The first three entries are featured. The
-              football and racing previews switch order in NFL mode. Their
-              charts use fixed project data.
+              The first {featuredCount} entries are featured. NFL mode puts
+              football ahead of racing. Choose Confidential to remove the source
+              link. Public entries with an empty Source link to your GitHub
+              profile.
             </p>
           )}
           <Fields

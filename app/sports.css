@@ -303,7 +303,7 @@
 .aboutGrid p {
   font-size: clamp(15px, 1.15vw, 18px);
 }
-/* The featured projects use sampled observations, not the illustrative cards. */
+/* Featured projects */
 .portfolio .projectGrid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
@@ -342,6 +342,98 @@
 }
 .portfolio .dashboard.football {
   background: linear-gradient(145deg, #113955, #11253e 50%, #124847);
+}
+.privateSource {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #b9c6da;
+  font-size: 13px;
+}
+.portfolio .dashboard.securify {
+  background: linear-gradient(135deg, #183453, #302955);
+}
+.portfolio .dashboard.msp {
+  background: linear-gradient(140deg, #134441, #15243d);
+}
+.sampleDocument {
+  margin: 20px 0;
+  padding: clamp(12px, 1.25vw, 20px);
+  background: #171f33;
+  border-left: 2px solid #a698ff;
+  border-radius: 3px 8px 8px 3px;
+  color: #dbe4f6;
+  font-size: 15px;
+  line-height: 2;
+}
+.sampleDocument .mono {
+  margin-bottom: 8px;
+  color: #c4baff;
+  font-size: 11px;
+}
+.sampleDocument mark {
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: #7e6af635;
+  color: #d4cbff;
+  font: 500 13px var(--mono);
+  white-space: nowrap;
+}
+.sampleDocument[data-redacted="false"] mark {
+  background: #fec16320;
+  color: #ffd796;
+}
+.sampleSteps {
+  margin: 14px 0;
+}
+.sampleSteps li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 0;
+  color: #dbe4f6;
+  font-size: 14px;
+}
+.sampleSteps li::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #54d6d0;
+}
+.sampleSteps li:nth-child(2)::before {
+  background: #85adff;
+  box-shadow: 0 0 0 4px #85adff20;
+}
+.sampleSteps li:last-child::before {
+  background: transparent;
+  border: 1px solid #96a5bf;
+}
+.sampleSteps span {
+  margin-left: auto;
+  font: 500 12px var(--mono);
+  color: #54d6d0;
+  white-space: nowrap;
+}
+.sampleSteps li:nth-child(2) span {
+  color: #99bcff;
+}
+.sampleSteps li:last-child span {
+  color: var(--muted);
+}
+.roleNote {
+  padding: 10px 14px;
+  background: #54d6d00e;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  color: #bfd5e9;
+  font-size: 14px;
+}
+@media (min-width: 761px) {
+  .portfolio .project.featured:nth-child(even) .preview {
+    order: 2;
+  }
 }
 .chartPanel {
   background: #0a101bec;

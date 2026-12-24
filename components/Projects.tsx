@@ -1,13 +1,27 @@
 import { useRef, useState, useEffect } from "react";
 import { flushSync } from "react-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, ArrowRight, ChevronDown, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
+  LockKeyhole,
+  X,
+} from "lucide-react";
 import type { Content, Project } from "@/lib/schema";
+import { featuredCount } from "@/lib/projectConfig";
 import { Heading, Tags, Switch, Brand } from "./Shared";
 import { Evidence } from "./ProjectCharts";
 import { useMode } from "./SportMode";
 import Preview from "./Preview";
 function Code({ project: p, github }: { project: Project; github: string }) {
+  if (p.source === "confidential")
+    return (
+      <span className="privateSource">
+        <LockKeyhole size={14} aria-hidden />
+        Source confidential
+      </span>
+    );
   return (
     <a className="textlink" href={p.source || github}>
       <Brand name="GitHub" />
@@ -86,8 +100,9 @@ export default function Projects({ data }: { data: Content }) {
   const all = "All Projects";
   const mode = useMode();
   const ordered = [...data.projects];
-  const swap = ordered.slice(0, 3).findIndex((p) => p.visual === "football");
-  const racing = ordered.slice(0, 3).findIndex((p) => p.visual === "racing");
+  const featured = ordered.slice(0, featuredCount);
+  const swap = featured.findIndex((p) => p.visual === "football");
+  const racing = featured.findIndex((p) => p.visual === "racing");
   if (mode === "nfl" && swap > racing && racing >= 0)
     [ordered[racing], ordered[swap]] = [ordered[swap], ordered[racing]];
   const [filter, set] = useState(all),
@@ -139,7 +154,10 @@ export default function Projects({ data }: { data: Content }) {
               <motion.article
                 layout="position"
                 key={data.projects.indexOf(p)}
-                className={"project revealContent " + (i < 3 ? "featured" : "")}
+                className={
+                  "project revealContent " +
+                  (i < featuredCount ? "featured" : "")
+                }
                 initial={false}
                 transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
               >
